@@ -1,265 +1,411 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SEO Básico -->
     <title>WhatsAppSender PC Pro - Optimización y Productividad para Windows y Ubuntu</title>
     <meta name="description" content="Potencia tu flujo de trabajo con WhatsAppSender PC Pro. Automatización de mensajería para productividad, gestión de tiempos y soporte multiplataforma.">
     <meta name="keywords" content="productividad WhatsApp PC, automatización mensajería, WhatsAppSender Pro, herramientas de gestión, software independiente">
-    
+
     <!-- Meta etiquetas para Redes Sociales (Open Graph) -->
     <meta property="og:title" content="WhatsAppSender PC Pro - Herramienta de Productividad">
     <meta property="og:description" content="Optimiza tu comunicación desde el ordenador. Control total de tiempos y gestión eficiente de contactos.">
     <meta property="og:type" content="website">
-    
+    <meta property="og:image" content="https://i.ytimg.com/vi/IyfOCqaObog/hqdefault.jpg">
+    <meta name="theme-color" content="#128C7E">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .gradient-bg { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
-        .pro-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .pro-card:hover { transform: translateY(-8px); shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18) 0, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(7,94,84,0.55) 0, transparent 45%),
+                linear-gradient(135deg, #25D366 0%, #128C7E 60%, #075E54 100%);
+        }
+        .pro-card { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pro-card:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
         .paypal-button { background-color: #ffc439; color: #111; transition: all 0.2s; }
         .paypal-button:hover { background-color: #f4bb22; transform: scale(1.03); }
+        .video-play { transition: transform 0.25s ease, background-color 0.25s ease; }
+        .video-facade:hover .video-play { transform: scale(1.1); background-color: #ff0000; }
+        .video-facade:hover img { transform: scale(1.03); }
+        .video-facade img { transition: transform 0.5s ease; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
 
-    <!-- Header -->
-    <header class="gradient-bg text-white py-12 px-6 shadow-lg">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-            <div class="md:w-2/3">
-                <div class="inline-block bg-white/20 px-3 py-1 rounded-md mb-4 text-sm font-bold tracking-widest uppercase">
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 font-extrabold text-gray-900 whitespace-nowrap text-sm sm:text-base">
+                <span class="w-8 h-8 shrink-0 rounded-lg gradient-bg flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </span>
+                WhatsAppSender <span class="text-green-600 hidden sm:inline">PC Pro</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+                <a href="#video" class="hover:text-green-600 transition-colors">Video</a>
+                <a href="#planes" class="hover:text-green-600 transition-colors">Planes</a>
+                <a href="#resquisitos" class="hover:text-green-600 transition-colors">Activación</a>
+                <a href="#descargas" class="hover:text-green-600 transition-colors">Descargas</a>
+            </div>
+            <a href="#planes" class="hidden sm:inline-block bg-green-600 hover:bg-green-700 text-white text-sm font-bold px-5 py-2 rounded-full shadow-md transition-colors">Ver planes</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-bg text-white px-6 pt-14 pb-24 md:pt-20 md:pb-32">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3 py-1 rounded-full mb-6 text-xs font-bold tracking-widest uppercase">
+                    <span class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></span>
                     WhatsAppSender PC
                 </div>
-                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Optimiza tu Comunicación Profesional con la Versión Pro</h1>
-                <p class="text-xl opacity-90 mb-6">Gestión eficiente de mensajes, automatización de tareas de productividad y soporte especializado.</p>
-                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
-                    <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30">✓ Sin suscripciones forzosas</span>
-                    <span class="bg-white/20 px-4 py-2 rounded-full border border-white/30">✓ Multiplataforma</span>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold mb-6 leading-tight tracking-tight [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
+                    Optimiza tu comunicación profesional con la <span class="text-yellow-300">Versión Pro</span>
+                </h1>
+                <p class="text-lg md:text-xl text-white/90 mb-8 max-w-xl mx-auto lg:mx-0">
+                    Gestión eficiente de mensajes, automatización de tareas de productividad y soporte especializado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+                    <a href="#planes" class="bg-white text-green-700 hover:bg-gray-100 px-8 py-4 rounded-full font-bold shadow-xl transition-all text-center">
+                        Obtener Pro
+                    </a>
+                    <a href="#descargas" class="bg-white/10 hover:bg-white/20 border border-white/40 px-8 py-4 rounded-full font-bold transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Descargar gratis
+                    </a>
+                </div>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-sm">
+                    <span class="bg-white/15 px-4 py-2 rounded-full border border-white/25">✓ Sin suscripciones forzosas</span>
+                    <span class="bg-white/15 px-4 py-2 rounded-full border border-white/25">✓ Windows y Ubuntu</span>
+                    <a href="index.html" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-full border border-white/25 transition-colors inline-flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        Versión Móvil
+                    </a>
                 </div>
             </div>
-            <div class="mt-8 md:mt-0">
-                <a href="index.html" class="bg-white text-green-700 hover:bg-gray-100 px-8 py-4 rounded-full font-bold shadow-xl transition-all flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    Ir a Versión Móvil
-                </a>
+
+            <!-- Video promocional -->
+            <div id="video" class="scroll-mt-24">
+                <div class="relative">
+                    <div class="absolute -inset-3 bg-white/20 rounded-[2rem] blur-xl"></div>
+                    <div class="relative bg-slate-900 rounded-3xl p-2 shadow-2xl ring-1 ring-white/20">
+                        <div class="flex items-center gap-1.5 px-3 py-2">
+                            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                            <span class="ml-3 text-xs text-slate-400 font-medium">Video promocional</span>
+                        </div>
+                        <div id="video-container" class="relative aspect-video rounded-2xl overflow-hidden bg-black">
+                            <button type="button" id="video-facade" class="video-facade absolute inset-0 w-full h-full group cursor-pointer" aria-label="Reproducir video promocional de WhatsAppSender PC Pro">
+                                <img
+                                    src="https://i.ytimg.com/vi/IyfOCqaObog/maxresdefault.jpg"
+                                    onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IyfOCqaObog/hqdefault.jpg';"
+                                    alt="Vista previa del video promocional de WhatsAppSender PC Pro"
+                                    class="w-full h-full object-cover opacity-90"
+                                    loading="eager">
+                                <span class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></span>
+                                <span class="video-play absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-14 bg-red-600/90 rounded-2xl flex items-center justify-center shadow-2xl">
+                                    <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                </span>
+                                <span class="absolute bottom-4 left-4 right-4 text-left text-white font-semibold text-sm md:text-base drop-shadow">
+                                    Mira cómo funciona en menos de un minuto
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-white/80 text-xs mt-4">
+                    ¿No carga? <a href="https://www.youtube.com/watch?v=IyfOCqaObog" target="_blank" rel="noopener" class="underline font-semibold hover:text-white">Ver en YouTube</a>
+                </p>
             </div>
         </div>
     </header>
 
     <!-- Aviso Legal / Disclaimer -->
-    <div class="bg-gray-200 py-3 px-6 text-center text-xs text-gray-600 border-b border-gray-300">
-        <p class="max-w-4xl mx-auto italic">
-            <strong>Aviso Legal:</strong> WhatsAppSender PC es un software independiente desarrollado para mejorar la productividad personal y profesional. 
+    <div class="bg-gray-100 py-4 px-6 text-center text-xs text-gray-500 border-b border-gray-200">
+        <p class="max-w-4xl mx-auto">
+            <strong class="text-gray-600">Aviso Legal:</strong> WhatsAppSender PC es un software independiente desarrollado para mejorar la productividad personal y profesional.
             No está afiliado, asociado, autorizado, respaldado ni conectado oficialmente de ninguna manera con WhatsApp LLC, Meta Platforms, Inc., o cualquiera de sus subsidiarias.
         </p>
     </div>
 
-    <main class="max-w-6xl mx-auto py-12 px-6">
-        
-        <!-- SECCIÓN 1: PLANES DE PRECIOS -->
-        <section class="mb-20">
-            <h2 class="text-3xl font-bold text-center mb-4 text-gray-900">Planes de Productividad</h2>
-            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Invierte en la herramienta que optimizará tus flujos de trabajo diarios.</p>
+    <main class="max-w-6xl mx-auto py-16 px-6">
 
-            <div class="grid lg:grid-cols-4 gap-6">
+        <!-- SECCIÓN 1: PLANES DE PRECIOS -->
+        <section id="planes" class="mb-24 scroll-mt-24">
+            <div class="text-center mb-14">
+                <span class="text-xs font-bold text-green-600 uppercase tracking-widest">Precios</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4 text-gray-900">Planes de Productividad</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Invierte en la herramienta que optimizará tus flujos de trabajo diarios.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
                 <!-- Plan Free -->
-                <div class="pro-card bg-white p-6 rounded-3xl shadow-sm border border-gray-200 flex flex-col opacity-75 text-sm">
+                <div class="pro-card bg-white p-7 rounded-3xl shadow-sm border border-gray-200 flex flex-col text-sm">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold text-gray-800">Básico</h3>
+                        <h3 class="text-lg font-bold text-gray-500">Básico</h3>
                         <div class="mt-4 flex items-baseline">
-                            <span class="text-3xl font-extrabold text-gray-900">$0</span>
-                            <span class="ml-1 text-gray-500 font-medium">Free</span>
+                            <span class="text-4xl font-extrabold text-gray-900">$0</span>
+                            <span class="ml-2 text-gray-500 font-medium">Free</span>
                         </div>
                     </div>
                     <ul class="space-y-4 mb-8 flex-grow text-gray-600">
-                        <li class="flex items-center"><svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Envío de mensajes a un número reducido de contactos</li>
-                        <li class="flex items-center"><svg class="w-4 h-4 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Funciones básicas</li>
+                        <li class="flex items-start gap-2"><svg class="w-5 h-5 shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Envío de mensajes a un número reducido de contactos</li>
+                        <li class="flex items-start gap-2"><svg class="w-5 h-5 shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Funciones básicas</li>
                     </ul>
                     <div class="text-center py-3 bg-gray-100 rounded-xl font-bold text-gray-400">Activo por defecto</div>
                 </div>
 
                 <!-- Plan Mensual -->
-                <div class="pro-card bg-white p-6 rounded-3xl shadow-sm border border-gray-200 flex flex-col text-sm">
+                <div class="pro-card bg-white p-7 rounded-3xl shadow-sm border border-gray-200 flex flex-col text-sm">
                     <div class="mb-6">
                         <h3 class="text-lg font-bold text-gray-800">Mensual</h3>
                         <div class="mt-4 flex items-baseline">
-                            <span class="text-3xl font-extrabold text-gray-900">$3</span>
-                            <span class="ml-1 text-gray-500 font-medium">USD/mes</span>
+                            <span class="text-4xl font-extrabold text-gray-900">$3</span>
+                            <span class="ml-2 text-gray-500 font-medium">USD/mes</span>
                         </div>
                     </div>
                     <ul class="space-y-4 mb-8 flex-grow text-gray-600">
-                        <li class="flex items-center font-bold text-green-600"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Envío ilimitado a contactos</li>
-                        <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Acceso Total 30 días</li>
+                        <li class="flex items-start gap-2 font-bold text-green-600"><svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Envío ilimitado a contactos</li>
+                        <li class="flex items-start gap-2"><svg class="w-5 h-5 shrink-0 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Acceso total 30 días</li>
                     </ul>
-                    <a href="https://www.paypal.com/paypalme/jdbarrios66/3usd" target="_blank" class="paypal-button text-center py-3 rounded-xl font-bold shadow-md hover:shadow-lg">Mejorar ahora</a>
+                    <a href="https://www.paypal.com/paypalme/jdbarrios66/3usd" target="_blank" rel="noopener" class="paypal-button text-center py-3 rounded-xl font-bold shadow-md hover:shadow-lg">Mejorar ahora</a>
                 </div>
 
                 <!-- Plan Anual -->
-                <div class="pro-card bg-white p-6 rounded-3xl shadow-2xl border-2 border-green-500 flex flex-col relative transform lg:scale-110 z-10 text-sm">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-500 text-white text-[11px] font-extrabold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">Mejor Valor</div>
+                <div class="pro-card bg-white p-7 rounded-3xl shadow-2xl ring-2 ring-green-500 flex flex-col relative lg:-my-4 lg:py-11 z-10 text-sm">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-500 text-white text-[11px] font-extrabold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg whitespace-nowrap">Mejor Valor</div>
                     <div class="mb-6">
                         <h3 class="text-lg font-bold text-gray-800">Anual</h3>
                         <div class="mt-4 flex items-baseline">
-                            <span class="text-4xl font-extrabold text-gray-900">$20</span>
-                            <span class="ml-1 text-gray-500 font-medium">USD/año</span>
+                            <span class="text-5xl font-extrabold text-gray-900">$20</span>
+                            <span class="ml-2 text-gray-500 font-medium">USD/año</span>
+                        </div>
+                        <div class="mt-3 inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                            Ahorra 44% frente al plan mensual
                         </div>
                     </div>
                     <ul class="space-y-4 mb-8 flex-grow text-gray-700">
-                        <li class="flex items-center font-bold text-green-600"><svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Automatización Avanzada</li>
-                        <li class="flex items-center font-semibold text-gray-900"><svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Acceso total por un año.</li>
+                        <li class="flex items-start gap-2 font-bold text-green-600"><svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Automatización avanzada</li>
+                        <li class="flex items-start gap-2 font-semibold text-gray-900"><svg class="w-5 h-5 shrink-0 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Acceso total por un año</li>
                     </ul>
-                    <a href="https://www.paypal.com/paypalme/jdbarrios66/20usd" target="_blank" class="paypal-button text-center py-4 rounded-xl font-bold shadow-lg hover:shadow-xl bg-green-600 !text-white hover:bg-green-700 transition-all">Obtener Plan Anual</a>
+                    <a href="https://www.paypal.com/paypalme/jdbarrios66/20usd" target="_blank" rel="noopener" class="text-center py-4 rounded-xl font-bold shadow-lg hover:shadow-xl bg-green-600 text-white hover:bg-green-700 hover:scale-[1.03] transition-all">Obtener Plan Anual</a>
                 </div>
 
                 <!-- Plan Vitalicio -->
-                <div class="pro-card bg-slate-900 p-6 rounded-3xl shadow-sm flex flex-col text-white text-sm">
+                <div class="pro-card bg-gradient-to-br from-slate-800 to-slate-950 p-7 rounded-3xl shadow-sm flex flex-col text-white text-sm">
                     <div class="mb-6">
-                        <h3 class="text-lg font-bold">Vitalicio</h3>
+                        <h3 class="text-lg font-bold flex items-center gap-2">Vitalicio <span class="text-yellow-400">★</span></h3>
                         <div class="mt-4 flex items-baseline">
-                            <span class="text-3xl font-extrabold">$50</span>
-                            <span class="ml-1 text-slate-400 font-medium">USD</span>
+                            <span class="text-4xl font-extrabold">$50</span>
+                            <span class="ml-2 text-slate-400 font-medium">USD</span>
                         </div>
                     </div>
                     <ul class="space-y-4 mb-8 flex-grow text-slate-300">
-                        <li class="flex items-center font-bold text-yellow-400"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Un solo pago para siempre</li>
-                        <li class="flex items-center"><svg class="w-4 h-4 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Todas las futuras versiones</li>
+                        <li class="flex items-start gap-2 font-bold text-yellow-400"><svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Un solo pago para siempre</li>
+                        <li class="flex items-start gap-2"><svg class="w-5 h-5 shrink-0 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Todas las futuras versiones</li>
                     </ul>
-                    <a href="https://www.paypal.com/paypalme/jdbarrios66/50usd" target="_blank" class="paypal-button text-center py-3 rounded-xl font-bold">Pagar una sola vez</a>
+                    <a href="https://www.paypal.com/paypalme/jdbarrios66/50usd" target="_blank" rel="noopener" class="paypal-button text-center py-3 rounded-xl font-bold">Pagar una sola vez</a>
                 </div>
             </div>
+
+            <p class="text-center text-xs text-gray-500 mt-10 flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Pagos procesados de forma segura con PayPal. Después de pagar, sigue el proceso de activación.
+            </p>
         </section>
 
         <!-- SECCIÓN 2: GESTIÓN DE TIEMPOS -->
-        <section class="max-w-4xl mx-auto mb-20 bg-green-50 border border-green-100 p-8 rounded-3xl shadow-sm">
+        <section class="max-w-4xl mx-auto mb-24 bg-gradient-to-br from-green-50 to-emerald-100/60 border border-green-100 p-8 md:p-10 rounded-3xl shadow-sm">
             <div class="flex flex-col md:flex-row items-center gap-8">
                 <div class="md:w-1/3 text-center">
-                    <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto shadow-inner mb-4">
-                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div class="w-24 h-24 gradient-bg rounded-3xl rotate-3 flex items-center justify-center text-white mx-auto shadow-lg mb-4">
+                        <svg class="w-12 h-12 -rotate-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
                     <span class="text-xs font-bold text-green-600 uppercase tracking-widest">Optimización</span>
                 </div>
                 <div class="md:w-2/3 text-center md:text-left">
-                    <h3 class="text-2xl font-bold text-green-900 mb-3 text-sm md:text-2xl">Gestión Inteligente de Intervalos</h3>
-                    <p class="text-green-800 leading-relaxed mb-4 text-sm md:text-base">
+                    <h3 class="text-2xl font-bold text-green-900 mb-3">Gestión Inteligente de Intervalos</h3>
+                    <p class="text-green-800 leading-relaxed text-sm md:text-base">
                         Diseñado para proteger la integridad de tus cuentas. En la versión Pro, puedes configurar <strong>tiempos de espera personalizados entre acciones</strong>, simulando una cadencia de trabajo natural y profesional para evitar saturación en la red.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 3: ACTIVACIÓN ACTUALIZADA -->
-        <section id="resquisitos" class="max-w-4xl mx-auto mb-20">
-            <div class="bg-red-50 border-2 border-red-200 rounded-3xl overflow-hidden shadow-lg">
-                <div class="bg-red-600 py-4 px-6 text-white text-center">
-                    <h4 class="font-bold flex items-center justify-center text-lg uppercase tracking-widest">
-                        IMPORTANTE: Proceso de Activación
-                    </h4>
+        <!-- SECCIÓN 3: ACTIVACIÓN -->
+        <section id="resquisitos" class="max-w-5xl mx-auto mb-24 scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 bg-red-100 text-red-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Importante
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-4 mb-3 text-gray-900">Proceso de Activación</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Sigue estos pasos rigurosamente después de realizar tu pago para activar el software.</p>
+            </div>
+
+            <div class="relative grid md:grid-cols-3 gap-6">
+                <div class="hidden md:block absolute top-10 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-green-200 via-green-400 to-green-200"></div>
+
+                <!-- Paso 1 -->
+                <div class="relative bg-white p-7 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-2xl flex items-center justify-center font-extrabold text-xl mb-5 shadow-lg ring-8 ring-gray-50">1</div>
+                    <h3 class="font-bold text-gray-900 mb-2 text-lg">Solicita tu ID</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Dentro de la aplicación, ve a la pestaña <strong>"Activar Pro"</strong> y pulsa el botón <strong>"Pedir licencia"</strong>. Esto abrirá automáticamente un chat de WhatsApp Web.
+                    </p>
                 </div>
-                <div class="p-8">
-                    <p class="text-red-900 font-bold mb-8 text-center italic">Sigue estos pasos rigurosamente después de realizar tu pago para activar el software:</p>
-                    <div class="grid md:grid-cols-3 gap-6 mb-8 text-xs md:text-sm">
-                        
-                        <!-- Paso 1 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-red-100 flex flex-col items-center text-center">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold text-xl mb-4">1</div>
-                            <h5 class="font-bold text-gray-900 mb-2">Solicita tu ID</h5>
-                            <p class="text-gray-600 leading-relaxed">
-                                Dentro de la aplicación, ve a la pestaña <strong>"Activar Pro"</strong> y pulsa el botón <strong>"Pedir licencia"</strong>. Esto abrirá automáticamente un chat de WhatsApp Web.
-                            </p>
-                        </div>
 
-                        <!-- Paso 2 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-red-100 flex flex-col items-center text-center">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold text-xl mb-4">2</div>
-                            <h5 class="font-bold text-gray-900 mb-2">Envía Comprobante</h5>
-                            <p class="text-gray-600 leading-relaxed">
-                                Envía por ese chat el mensaje generado junto a tu <strong>COMPROBANTE DE PAGO</strong>. Recibirás tu licencia personalizada (válida solo para ese PC) en un plazo máximo de 24 horas.
-                            </p>
-                        </div>
-
-                        <!-- Paso 3 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-red-100 flex flex-col items-center text-center">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold text-xl mb-4">3</div>
-                            <h5 class="font-bold text-gray-900 mb-2">Ingresa el Código</h5>
-                            <p class="text-gray-600 leading-relaxed">
-                                Una vez recibas la licencia, cópiala e ingrésala en la misma pestaña <strong>"Activar PRO"</strong>, específicamente en el campo marcado como <strong>"ingresar licencia"</strong>.
-                            </p>
-                        </div>
-
-                    </div>
-                    <div class="bg-red-100/50 p-4 rounded-xl text-center">
-                        <p class="text-red-800 text-xs font-semibold">Nota: La licencia queda vinculada al hardware de tu equipo de forma permanente (según el plan elegido).</p>
-                    </div>
+                <!-- Paso 2 -->
+                <div class="relative bg-white p-7 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-2xl flex items-center justify-center font-extrabold text-xl mb-5 shadow-lg ring-8 ring-gray-50">2</div>
+                    <h3 class="font-bold text-gray-900 mb-2 text-lg">Envía el comprobante</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Envía por ese chat el mensaje generado junto a tu <strong>COMPROBANTE DE PAGO</strong>. Recibirás tu licencia personalizada (válida solo para ese PC) en un plazo máximo de 24 horas.
+                    </p>
                 </div>
+
+                <!-- Paso 3 -->
+                <div class="relative bg-white p-7 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-2xl flex items-center justify-center font-extrabold text-xl mb-5 shadow-lg ring-8 ring-gray-50">3</div>
+                    <h3 class="font-bold text-gray-900 mb-2 text-lg">Ingresa el código</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Una vez recibas la licencia, cópiala e ingrésala en la misma pestaña <strong>"Activar PRO"</strong>, específicamente en el campo marcado como <strong>"ingresar licencia"</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-amber-50 border border-amber-200 p-4 rounded-2xl text-center">
+                <p class="text-amber-800 text-sm font-semibold">Nota: La licencia queda vinculada al hardware de tu equipo de forma permanente (según el plan elegido).</p>
             </div>
         </section>
 
-        <!-- SECCIÓN 4: ESPECIFICACIONES TÉCNICAS -->
-        <section class="mb-20">
-            <h3 class="text-2xl font-bold text-center mb-10 text-gray-800">Especificaciones Técnicas</h3>
-            <div class="grid md:grid-cols-2 gap-8 text-sm max-w-4xl mx-auto">
-                <div class="bg-gray-100 p-8 rounded-3xl border-l-8 border-green-500 shadow-sm">
-                    <div class="flex items-center mb-4">
-                        <svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <h4 class="font-bold text-gray-900 text-lg">Compatibilidad de Sistema</h4>
+        <!-- SECCIÓN 4: ESPECIFICACIONES TÉCNICAS + LICENCIA -->
+        <section class="mb-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-green-600 uppercase tracking-widest">Detalles</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-gray-900">Especificaciones Técnicas</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                     </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Compatibilidad de Sistema</h3>
                     <p class="text-gray-600 leading-relaxed">Soporte nativo y optimizado para <strong>Windows 10/11</strong> (64 bits) y distribuciones Linux basadas en <strong>Ubuntu/Debian</strong> mediante paquete .deb.</p>
                 </div>
-                <div class="bg-gray-100 p-8 rounded-3xl border-l-8 border-blue-500 shadow-sm">
-                    <div class="flex items-center mb-4">
-                        <svg class="w-6 h-6 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                        <h4 class="font-bold text-gray-900 text-lg">Mantenimiento Pro</h4>
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                     </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Mantenimiento Pro</h3>
                     <p class="text-gray-600 leading-relaxed">Incluye sistema de <strong>actualizaciones de seguridad automáticas</strong> para garantizar el funcionamiento continuo del flujo de trabajo.</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 5: LICENCIA -->
-        <section class="max-w-4xl mx-auto mb-20 bg-blue-900 text-white p-10 rounded-3xl shadow-xl flex flex-col md:flex-row items-center gap-10">
-            <div class="md:w-3/4">
-                <h3 class="text-2xl font-bold mb-4">Seguridad de Licencia Hardware</h3>
-                <p class="text-blue-100 mb-6 leading-relaxed">
-                    Cada licencia Pro se vincula de forma segura a la <strong>arquitectura única de tu equipo</strong>. Esto garantiza un entorno de trabajo estable y protege la autenticidad de tu software.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://wa.me/573502147668" class="bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-2 rounded-xl text-xs font-bold transition-all">Soporte de Activación</a>
+                <div class="bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-8 rounded-3xl shadow-xl flex flex-col">
+                    <div class="w-12 h-12 bg-white/10 text-blue-200 rounded-2xl flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Seguridad de Licencia Hardware</h3>
+                    <p class="text-blue-100 leading-relaxed mb-6 flex-grow">
+                        Cada licencia Pro se vincula de forma segura a la <strong>arquitectura única de tu equipo</strong>. Esto garantiza un entorno de trabajo estable y protege la autenticidad de tu software.
+                    </p>
+                    <a href="https://wa.me/573502147668" target="_blank" rel="noopener" class="self-start bg-white/10 hover:bg-white/20 border border-white/30 px-5 py-2 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                        Soporte de Activación
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 6: DESCARGAS -->
-        <section id="descargas" class="mb-20">
-            <h2 class="text-2xl font-bold text-center mb-10 text-gray-900">Instaladores Disponibles</h2>
+        <!-- SECCIÓN 5: DESCARGAS -->
+        <section id="descargas" class="mb-12 scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-green-600 uppercase tracking-widest">Empieza gratis</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-gray-900">Instaladores Disponibles</h2>
+            </div>
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                <div class="pro-card bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-gray-900 text-white rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+                    </div>
                     <h3 class="font-bold mb-1">GitHub</h3>
                     <p class="text-xs text-gray-500 mb-6 font-mono">Código y Release</p>
-                    <a href="#" class="w-full bg-gray-900 text-white py-3 rounded-xl text-sm font-bold">Ver Repositorio</a>
+                    <a href="#" class="mt-auto w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl text-sm font-bold transition-colors">Ver Repositorio</a>
                 </div>
-                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                <div class="pro-card bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm8.5-1.15L21 3v8.5h-9.5V4.35zM3 12.5h7.5v7L3 18.5v-6zm8.5 0H21V21l-9.5-1.35V12.5z"></path></svg>
+                    </div>
                     <h3 class="font-bold mb-1">Windows (.exe)</h3>
                     <p class="text-xs text-gray-500 mb-6 font-mono">Instalador Directo</p>
-                    <a href="https://drive.google.com/file/d/10IL7ONxjELAdixGNe9LjFvrje78YSNDy/view?usp=sharing" class="w-full bg-blue-600 text-white py-3 rounded-xl text-sm font-bold shadow-md">Descargar para Win</a>
+                    <a href="https://drive.google.com/file/d/10IL7ONxjELAdixGNe9LjFvrje78YSNDy/view?usp=sharing" target="_blank" rel="noopener" class="mt-auto w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-sm font-bold shadow-md transition-colors">Descargar para Win</a>
                 </div>
-                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                <div class="pro-card bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-orange-600 text-white rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" stroke-width="2"></circle><circle cx="12" cy="3.5" r="1.8" fill="currentColor" stroke="none"></circle><circle cx="4.6" cy="16.3" r="1.8" fill="currentColor" stroke="none"></circle><circle cx="19.4" cy="16.3" r="1.8" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="7.5" stroke-width="1.6"></circle></svg>
+                    </div>
                     <h3 class="font-bold mb-1">Linux / Ubuntu</h3>
                     <p class="text-xs text-gray-500 mb-6 font-mono">Paquete .deb</p>
-                    <a href="https://drive.google.com/file/d/1NbmyOzL9HqUBtQPsMplk2CSZg6SFbTE9/view?usp=sharing" class="w-full bg-orange-600 text-white py-3 rounded-xl text-sm font-bold shadow-md">Descargar para Linux</a>
+                    <a href="https://drive.google.com/file/d/1NbmyOzL9HqUBtQPsMplk2CSZg6SFbTE9/view?usp=sharing" target="_blank" rel="noopener" class="mt-auto w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl text-sm font-bold shadow-md transition-colors">Descargar para Linux</a>
                 </div>
+            </div>
+        </section>
+
+        <!-- CTA final -->
+        <section class="gradient-bg text-white rounded-3xl p-10 md:p-14 text-center shadow-xl">
+            <h2 class="text-3xl font-extrabold mb-3">¿Listo para trabajar más rápido?</h2>
+            <p class="text-white/90 mb-8 max-w-xl mx-auto">Descarga gratis y mejora a Pro cuando lo necesites.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#planes" class="bg-white text-green-700 hover:bg-gray-100 px-8 py-4 rounded-full font-bold shadow-lg transition-all">Ver planes</a>
+                <a href="https://wa.me/573502147668" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 border border-white/40 px-8 py-4 rounded-full font-bold transition-all">Hablar con soporte</a>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-gray-900 text-gray-400 py-8 px-6 text-center text-sm border-t border-gray-800">
+    <footer class="bg-gray-900 text-gray-400 py-10 px-6 text-center text-sm border-t border-gray-800">
         <p>&copy; 2024 WhatsAppSender. Herramienta independiente de productividad.</p>
         <p class="mt-2 text-xs opacity-50">Desarrollador Juan David Barrios. WhatsApp es una marca registrada de Meta Platforms, Inc.</p>
     </footer>
+
+    <script>
+        // Carga el reproductor de YouTube solo al hacer clic (página más rápida).
+        (function () {
+            var facade = document.getElementById('video-facade');
+            var container = document.getElementById('video-container');
+            if (!facade || !container) return;
+            var videoId = 'IyfOCqaObog';
+            facade.addEventListener('click', function () {
+                // YouTube exige saber desde qué sitio se incrusta (error 153 si no).
+                // Abierto como archivo local (file://) no hay origen: se abre en YouTube.
+                if (!/^https?:$/.test(location.protocol)) {
+                    window.open('https://www.youtube.com/watch?v=' + videoId, '_blank', 'noopener');
+                    return;
+                }
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube.com/embed/' + videoId +
+                    '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) +
+                    '&widget_referrer=' + encodeURIComponent(location.href);
+                iframe.title = 'Video promocional de WhatsAppSender PC Pro';
+                iframe.className = 'absolute inset-0 w-full h-full';
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                container.innerHTML = '';
+                container.appendChild(iframe);
+            });
+        })();
+    </script>
 
 </body>
 </html>
